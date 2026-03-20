@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is the component of the HL Road Frame - Black, 52?",
+    "answer": "Road-750 Black, 48",
+    "type": "relational"
+  },
+  {
+    "question": "What subcategories are in the 'Bikes' category?",
+    "answer": "Road Bikes, Mountain Bikes, and Touring Bikes.",
+    "type": "taxonomy"
+  },
+  {
+    "question": "What is the list price of 'Mountain-100 Silver, 38'?",
+    "answer": "3399.99",
+    "type": "attribute"
+  },
+  {
+    "question": "Does the 'Mountain Bikes' subcategory belong to the 'Bikes' category?",
+    "answer": "Yes, Mountain Bikes belong to the Bikes category.",
+    "type": "taxonomy"
+  },
+  {
+    "question": "What is the list price of the 'HL Road Frame - Red, 48'?",
+    "answer": "1431.5",
+    "type": "attribute"
+  },
+  {
+    "question": "Which subcategory does 'Mountain-100 Black, 44' belong to?",
+    "answer": "Mountain Bikes",
+    "type": "taxonomy"
+  },
+  {
+    "question": "List all subcategories belonging to the 'Components' category.",
+    "answer": "Handlebars, Bottom Brackets, Brakes, Chains, Cranksets, Derailleurs, Forks, Headsets, Mountain Frames, Road Frames, Touring Frames, Wheels.",
+    "type": "taxonomy"
+  },
+  {
+    "question": "What color is the product 'Road-150 Red, 62'?",
+    "answer": "Red",
+    "type": "attribute"
+  },
+  {
+    "question": "What is the model of 'Touring-1000 Blue, 60'?",
+    "answer": "http://adventureworks.com/data/model/34.0",
+    "type": "relational"
+  },
+  {
+    "question": "Is 'LL Road Frame - Black, 52' a Product?",
+    "answer": "Yes, it is a Product.",
+    "type": "attribute"
+  }
+]

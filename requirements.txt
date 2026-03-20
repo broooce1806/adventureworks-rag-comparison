@@ -1,0 +1,11 @@
+requests
+rdflib
+chromadb
+sentence-transformers
+openai
+python-dotenv
+tqdm
+pandas
+numpy
+torch
+transformers

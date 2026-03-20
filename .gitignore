@@ -1,0 +1,22 @@
+# Environments
+.env
+.venv
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Databases & Vector Stores
+index_standard/
+index_kg_embedding/
+data/
+db/
+
+# OS/IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Evaluation Results (Optional to exclude, but let's keep it clean)
+evaluation_results.json

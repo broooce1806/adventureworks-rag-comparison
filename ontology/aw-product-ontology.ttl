@@ -1,0 +1,145 @@
+@prefix aw: <http://adventureworks.com/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aw: a owl:Ontology ;
+    rdfs:label "AdventureWorks Product Ontology"^^xsd:string ;
+    rdfs:comment "OWL ontology for the AdventureWorks manufacturing knowledge graph. Covers Products, Categories, Models, and Bill of Materials."^^xsd:string .
+
+aw:categoryId a owl:DatatypeProperty ;
+    rdfs:label "category ID"^^xsd:string ;
+    rdfs:comment "The original integer primary key from the AdventureWorks database."^^xsd:string ;
+    rdfs:domain aw:ProductCategory ;
+    rdfs:range xsd:integer .
+
+aw:color a owl:DatatypeProperty ;
+    rdfs:label "color"^^xsd:string ;
+    rdfs:comment "The product color as a string (e.g. Black, Red, Silver)."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string .
+
+aw:hasAssembly a owl:ObjectProperty ;
+    rdfs:label "has assembly"^^xsd:string ;
+    rdfs:comment "Links a BillOfMaterials record to the parent assembly Product."^^xsd:string ;
+    rdfs:domain aw:BillOfMaterials ;
+    rdfs:range aw:Product .
+
+aw:hasComponent a owl:ObjectProperty ;
+    rdfs:label "has component"^^xsd:string ;
+    rdfs:comment "Links a BillOfMaterials record to the child component Product."^^xsd:string ;
+    rdfs:domain aw:BillOfMaterials ;
+    rdfs:range aw:Product .
+
+aw:hasModel a owl:ObjectProperty ;
+    rdfs:label "has model"^^xsd:string ;
+    rdfs:comment "Links a Product to its ProductModel (design template)."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range aw:ProductModel .
+
+aw:hasProduct a owl:ObjectProperty ;
+    rdfs:label "has product"^^xsd:string ;
+    rdfs:comment "Inverse of belongsToSubcategory. Links a Subcategory to its Products."^^xsd:string ;
+    rdfs:domain aw:ProductSubcategory ;
+    rdfs:range aw:Product ;
+    owl:inverseOf aw:belongsToSubcategory .
+
+aw:hasSubcategory a owl:ObjectProperty ;
+    rdfs:label "has subcategory"^^xsd:string ;
+    rdfs:comment "Inverse of belongsToCategory. Links a Category to its Subcategories."^^xsd:string ;
+    rdfs:domain aw:ProductCategory ;
+    rdfs:range aw:ProductSubcategory ;
+    owl:inverseOf aw:belongsToCategory .
+
+aw:listPrice a owl:DatatypeProperty ;
+    rdfs:label "list price"^^xsd:string ;
+    rdfs:comment "The retail selling price of the product in USD."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal .
+
+aw:modelId a owl:DatatypeProperty ;
+    rdfs:label "model ID"^^xsd:string ;
+    rdfs:comment "The original integer primary key from the AdventureWorks database."^^xsd:string ;
+    rdfs:domain aw:ProductModel ;
+    rdfs:range xsd:integer .
+
+aw:perAssemblyQty a owl:DatatypeProperty ;
+    rdfs:label "per assembly quantity"^^xsd:string ;
+    rdfs:comment "The quantity of the component required per assembly unit."^^xsd:string ;
+    rdfs:domain aw:BillOfMaterials ;
+    rdfs:range xsd:decimal .
+
+aw:productId a owl:DatatypeProperty ;
+    rdfs:label "product ID"^^xsd:string ;
+    rdfs:comment "The original integer primary key from the AdventureWorks database."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:integer .
+
+aw:productNumber a owl:DatatypeProperty ;
+    rdfs:label "product number"^^xsd:string ;
+    rdfs:comment "The unique alphanumeric product code (e.g. BK-R93R-62)."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string .
+
+aw:size a owl:DatatypeProperty ;
+    rdfs:label "size"^^xsd:string ;
+    rdfs:comment "The product size as a string (e.g. 58, L, XL)."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string .
+
+aw:standardCost a owl:DatatypeProperty ;
+    rdfs:label "standard cost"^^xsd:string ;
+    rdfs:comment "The manufacturing cost of the product in USD."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal .
+
+aw:subcategoryId a owl:DatatypeProperty ;
+    rdfs:label "subcategory ID"^^xsd:string ;
+    rdfs:comment "The original integer primary key from the AdventureWorks database."^^xsd:string ;
+    rdfs:domain aw:ProductSubcategory ;
+    rdfs:range xsd:integer .
+
+aw:unitMeasureCode a owl:DatatypeProperty ;
+    rdfs:label "unit measure code"^^xsd:string ;
+    rdfs:comment "The unit of measure for the assembly quantity (e.g. EA, LB, IN)."^^xsd:string ;
+    rdfs:domain aw:BillOfMaterials ;
+    rdfs:range xsd:string .
+
+aw:weight a owl:DatatypeProperty ;
+    rdfs:label "weight"^^xsd:string ;
+    rdfs:comment "The product weight in the unit defined by weightUnitMeasureCode."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal .
+
+aw:belongsToCategory a owl:ObjectProperty ;
+    rdfs:label "belongs to category"^^xsd:string ;
+    rdfs:comment "Links a ProductSubcategory to its parent ProductCategory."^^xsd:string ;
+    rdfs:domain aw:ProductSubcategory ;
+    rdfs:range aw:ProductCategory .
+
+aw:belongsToSubcategory a owl:ObjectProperty ;
+    rdfs:label "belongs to subcategory"^^xsd:string ;
+    rdfs:comment "Links a Product to its ProductSubcategory."^^xsd:string ;
+    rdfs:domain aw:Product ;
+    rdfs:range aw:ProductSubcategory .
+
+aw:ProductModel a owl:Class ;
+    rdfs:label "Product Model"^^xsd:string ;
+    rdfs:comment "A design template shared by one or more product variants."^^xsd:string .
+
+aw:ProductCategory a owl:Class ;
+    rdfs:label "Product Category"^^xsd:string ;
+    rdfs:comment "Top-level grouping of products (e.g. Bikes, Clothing, Components)."^^xsd:string .
+
+aw:BillOfMaterials a owl:Class ;
+    rdfs:label "Bill of Materials"^^xsd:string ;
+    rdfs:comment "A reified relationship between an assembly product and a component part. Reified means the relationship itself is a node, so we can attach quantity and unit of measure directly to it."^^xsd:string .
+
+aw:ProductSubcategory a owl:Class ;
+    rdfs:label "Product Subcategory"^^xsd:string ;
+    rdfs:comment "Second-level grouping within a category (e.g. Road Bikes, Handlebars)."^^xsd:string .
+
+aw:Product a owl:Class ;
+    rdfs:label "Product"^^xsd:string ;
+    rdfs:comment "A manufactured or purchased item sold by AdventureWorks."^^xsd:string .
+
